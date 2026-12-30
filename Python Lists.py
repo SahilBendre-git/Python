@@ -200,4 +200,144 @@ thislist = ['apple', 'banana', 'cherry']
 
 # List comprehension offers a shorter syntax when we want to create a new list based on the values of an existing list.
 
-# --> TO BE CONTINUED
+# Let's say based on a list, we want to have a new list containing only the items with a in their names.
+
+# Illustration-
+
+fruit_list = ['apple', 'avocado', 'banana', 'peru', 'Guava']
+
+# We would iterate over the list to find all the items with a in them. Or, we could use the comprehension
+
+newlist = []
+
+# Traditional (Looping) way:
+
+for x in fruit_list:
+    if "a" in x:
+        newlist.append(x)
+
+
+print(newlist) # Prints ['apple', 'avocado', 'banana', 'guava'] Skipping peru..
+
+# This was the regular way we would do it.
+
+# With list comprehension, we can do all of it in a single line.
+
+newlist = [x for x in fruit_list if "a" in x]
+
+print(newlist) # Prints ['apple', 'avocado', 'banana', 'guava'] Skipping peru..
+
+# List comprehension syntax
+
+# newlist = [expression for item in iterable if condition == True]
+
+# In Python list comprehension, item is the value being processed, while expression is what you want to put into the new list.
+
+# Condition is true => Item is added to the list.
+
+# The condition is optional and can be ommited.
+
+
+"# List Sorting"
+
+# Sort Lists alphanumerically
+
+# List objects have a sort() method that will sort the list alphanumerically, ascending by default.
+
+print(fruit_list) # Prints ['apple', 'avocado', 'banana', 'peru', 'Guava']
+
+fruit_list.sort()
+
+print(fruit_list) # Prints ['Guava', 'apple', 'avocado', 'banana', 'peru']
+
+list1 = [20, 50, 63, 82, 54, 32]
+
+print(list1) # Prints [20, 50, 63, 82, 54, 32]
+
+list1.sort()
+
+print(list1) # Prints [20, 32, 50, 54, 63, 82]
+
+# Sort descending
+
+list1.sort(reverse = True)
+
+print(list1) # Prints [82, 63, 54, 50, 32, 20]
+
+# To sort in descending order, we use (reverse = True) argument in sort() function
+
+# we can even customize the sort function by using the keyword argument key = funcname
+
+def myfunc(n):
+    return abs(n - 50)
+
+list1.sort(key = myfunc)
+
+print(list1) # Prints  [50, 54, 63, 32, 20, 82]
+
+# Case sensitive sorting
+
+# By Default, sort() method is case sensitive, resultinng in all capital letters being sorted before lower case letters.
+
+print(thislist)
+
+# Case sensitive sorting can give unexpected results. All capital letters are sorted before the small ones.
+
+# Since we can use custom sorting rules, we can use the str.lower function as a key function.
+
+hybrid_list = ['Apple', 'bahil', 'Crange', 'duffy', 'Eattu']
+
+# Sorting the list 
+
+print(hybrid_list) # ['Apple', 'bahil', 'Crange', 'duffy', 'Eattu']
+
+hybrid_list.sort(key = str.lower)
+
+print(hybrid_list) # ['Apple', 'bahil', 'Crange', 'duffy', 'Eattu']
+
+# The list is sorted alphabetically irrespective of the case since all are treateed as lowercase.
+
+
+"Reverse a list"
+
+# Suppose we sort a list according to the ascending order, it's reverse will be descending/
+
+
+# To reverse a list, we use the .reverse() function
+
+hybrid_list.reverse()
+
+print(hybrid_list) # ['Eattu', 'duffy', 'Crange', 'bahil', 'Apple']
+
+"""Copy Lists"""
+
+# We cannot simply copy lists like list1 = list2
+
+# This will only create a new reference to the existing list.
+
+# This way any changes made to either of the lists will reflect to the other list too.
+
+# This is just another reference, not a copy 
+
+# we can use the built in copy() method to copy a list.
+
+# another way is to cast
+
+list2 = list(list1)
+
+# Slice operator without start and end can be used too
+
+# For loop too.
+
+"Join Lists"
+
+# The simplest way to join lists is by using the + operator
+
+list2 = list1 + fruit_list
+
+print(list2)
+
+# Another way is to use extend() function
+
+# other way is to use the for loop
+
